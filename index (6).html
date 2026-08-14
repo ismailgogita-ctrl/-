@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat مشفر Offline</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Cairo', sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: #fff;
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+    }
+  .container {
+        max-width: 600px;
+        margin: auto;
+        background: rgba(30, 41, 59, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+        border: 1px solid #334155;
+    }
+    /* ===== تأثير العنوان ===== */
+    h1 {
+        text-align: center;
+        font-size: 28px;
+        background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15, #38bdf8);
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientMove 3s ease infinite, glow 2s ease-in-out infinite alternate;
+        margin-bottom: 10px;
+    }
+    @keyframes gradientMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+    @keyframes glow {
+        from { text-shadow: 0 0 5px #38bdf8, 0 0 10px #38bdf8; }
+        to { text-shadow: 0 0 15px #22c55e, 0 0 25px #22c55e; }
+    }
+
+   .tabs {
+        display: flex;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #334155;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+   .tab {
+        flex: 1;
+        padding: 12px;
+        text-align: center;
+        cursor: pointer;
+        background: #334155;
+        border: none;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+   .tab:hover { background: #475569; }
+   .tab.active {
+        background: #38bdf8;
+        color: #0f172a;
+        box-shadow: 0 0 15px #38bdf8;
+    }
+   .tab-content { display: none; }
+   .tab-content.active { display: block; animation: fadeIn 0.5s; }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+    input, textarea {
+        width: 100%;
+        padding: 14px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: 2px solid #475569;
+        background: #1e293b;
+        color: #fff;
+        font-size: 16px;
+        box-sizing: border-box;
+        transition: 0.3s;
+    }
+    input:focus {
+        border-color: #38bdf8;
+        box-shadow: 0 0 10px #38bdf8;
+        outline: none;
+    }
+    button {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(90deg, #22c55e, #16a34a);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(34, 197, 94, 0.4);
+    }
+   .result {
+        margin-top: 15px;
+        padding: 15px;
+        background: #0f172a;
+        border-radius: 10px;
+        border: 1px dashed #38bdf8;
+        font-size: 18px;
+        word-wrap: break-word;
+        min-height: 25px;
+    }
+   .label {
+        font-size: 14px;
+        color: #94a3b8;
+    }
+
+    /* ===== الفوتر باسمك ===== */
+  .footer {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 14px;
+        color: #94a3b8;
+        animation: pulse 2s infinite;
+    }
+  .footer span {
+        color: #facc15;
+        font-weight: bold;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>كالمة حل الشفرة بين الاصدقاء اسماعيل😂</h1>هاد اللغة باش مايفهموهاش عائلتك 😂</h1>
+
+    <div class="tabs">
+        <button class="tab active" onclick="openTab('encrypt')">تشفير لغة</button>
+        <button class="tab" onclick="openTab('decrypt')">فك الغة التشفير</button>
+    </div>
+
+    <!-- Tab 1: تشفير -->
+    <div id="encrypt" class="tab-content active">
+        <label class="label">اكتب كلمة بالعربية</label>
+        <input type="text" id="textToEncrypt" placeholder="مثال: اكتب اي كلمة " oninput="encryptNow()">
+        <label class="label">النتيجة المشفرة</label>
+        <div class="result" id="encryptedResult">لغة المشفرة حسب الكتابة 👆</div>
+    </div>
+
+    <!-- Tab 2: فك التشفير -->
+    <div id="decrypt" class="tab-content">
+        <label class="label">اكتب الكلمة المشفرة</label>
+        <input type="text" id="textToDecrypt" placeholder="مثال: 24m6h1a" oninput="decryptNow()">
+        <label class="label">النتيجة بالعربية</label>
+        <div class="result" id="decryptedResult">...</div>
+    </div>
+
+    <button onclick="copyResult()">📋 اضغط مطولا على الكتابة واضغط على نسخ</button>
+
+    <div class="footer">
+        صنع من طرف <span>اسماعيل جميع الحقوق محفوظة</span> © 2026
+    </div>
+</div>
+
+<script>
+// ====== قاموس التشفير ======
+const encryptMap = {
+    'ا':'1a', 'ب':'2b', 'ت':'3t', 'ث':'4th', 'ج':'5j', 'ح':'6h', 'خ':'7kh',
+    'د':'8d', 'ذ':'9dh', 'ر':'10r', 'ز':'11z', 'س':'12s', 'ش':'13sh', 'ص':'14s',
+    'ض':'15d', 'ط':'16t', 'ظ':'17dh', 'ع':'18a', 'غ':'19gh', 'ف':'20f', 'ق':'21q',
+    'ك':'22k', 'ل':'23l', 'م':'24m', 'ن':'25n', 'ه':'26h', 'و':'27w', 'ي':'28y',
+    ' ':'_', '.':'.', ',':','
+};
+const decryptMap = {};
+for(let key in encryptMap){ decryptMap[encryptMap[key]] = key; }
+
+function encryptNow() {
+    let text = document.getElementById("textToEncrypt").value;
+    let result = "";
+    for(let char of text){ result += encryptMap[char] || char; }
+    document.getElementById("encryptedResult").innerText = result || "...";
+}
+
+function decryptNow() {
+    let text = document.getElementById("textToDecrypt").value;
+    let result = "";
+    let i = 0;
+    while(i < text.length){
+        let found = false;
+        for(let len = 3; len >= 1; len--){
+            let sub = text.substr(i, len);
+            if(decryptMap[sub]){ result += decryptMap[sub]; i += len; found = true; break; }
+        }
+        if(!found){ result += text[i]; i++; }
+    }
+    document.getElementById("decryptedResult").innerText = result || "...";
+}
+
+function openTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+
+function copyResult() {
+    let activeResult = document.querySelector('.tab-content.active.result').innerText;
+    navigator.clipboard.writeText(activeResult);
+    alert("تم النسخ: " + activeResult);
+}
+</script>
+</body>
+</html>
